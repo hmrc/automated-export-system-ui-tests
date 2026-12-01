@@ -151,12 +151,6 @@ trait DiscrepancyJourney { self: BaseSpec =>
     TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", "30")
     TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", "28")
     TellUsWhatChangedPage.submitPageByType()
-
-    GoodsItemCYAPage.loadPage("1")
-    GoodsItemCYAPage.clickContinue()
-
-    AddAnotherGoodsItemPage.loadPage("1")
-    answerAddAnother(AddAnotherGoodsItemPage, "No")
   }
 
   protected def addPackaging(index: String, code: String, packages: String, marks: String): Unit = {

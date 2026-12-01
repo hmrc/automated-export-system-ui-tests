@@ -58,6 +58,9 @@ class SubmissionDiscrepanciesRemoveSpec extends BaseSpec with DiscrepancyJourney
       PackagingSummaryListPage.select("No")
       PackagingSummaryListPage.submitPageByType()
 
+      AddAnotherGoodsItemPage.loadPage("1")
+      answerAddAnother(AddAnotherGoodsItemPage, "No")
+
       submitDeclaration()
     }
 
@@ -65,7 +68,6 @@ class SubmissionDiscrepanciesRemoveSpec extends BaseSpec with DiscrepancyJourney
       startJourneyUpToContainerDetails(TestDataGenerators.generateMrn())
 
       addContainerDetails("1")
-
       addSeal("1", "SEAL001")
       answerAddAnother(AddAnotherSealPage, "No")
 
@@ -94,6 +96,9 @@ class SubmissionDiscrepanciesRemoveSpec extends BaseSpec with DiscrepancyJourney
       PackagingSummaryListPage.select("No")
       PackagingSummaryListPage.submitPageByType()
 
+      AddAnotherGoodsItemPage.loadPage("1")
+      answerAddAnother(AddAnotherGoodsItemPage, "No")
+
       submitDeclaration()
     }
 
@@ -101,7 +106,6 @@ class SubmissionDiscrepanciesRemoveSpec extends BaseSpec with DiscrepancyJourney
       startJourneyUpToContainerDetails(TestDataGenerators.generateMrn())
 
       addContainerDetails("1")
-
       addSeal("1", "SEAL001")
       answerAddAnother(AddAnotherSealPage, "No")
 
@@ -131,6 +135,9 @@ class SubmissionDiscrepanciesRemoveSpec extends BaseSpec with DiscrepancyJourney
       PackagingSummaryListPage.loadPage("1")
       PackagingSummaryListPage.select("No")
       PackagingSummaryListPage.submitPageByType()
+
+      AddAnotherGoodsItemPage.loadPage("1")
+      answerAddAnother(AddAnotherGoodsItemPage, "No")
 
       submitDeclaration()
     }

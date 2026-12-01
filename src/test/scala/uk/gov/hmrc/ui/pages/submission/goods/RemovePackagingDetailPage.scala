@@ -22,7 +22,7 @@ object RemovePackagingDetailPage extends YesNoPage {
 
   override def title(args: String*): String = "Are you sure you want to remove packaging detail"
 
-  override def urlPart(args: String*): Option[String] = Some(s"/remove-packaging-detail/${args.head}")
+  override def urlPart(args: String*): Option[String] = Some(s"/remove-packaging-detail/goods/1/packaging/${args.head}")
 
   def confirm(): Unit = submitPageByType()
 
