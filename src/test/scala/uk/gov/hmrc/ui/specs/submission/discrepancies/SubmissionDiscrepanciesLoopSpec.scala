@@ -331,9 +331,12 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", "28")
       TellUsWhatChangedPage.submitPageByType()
 
+      Then("I add packaging for the first goods item")
+      addPackaging("1", "BX", "1", "MARKS123")
+      PackagingSummaryListPage.select("No")
+      PackagingSummaryListPage.clickContinueButton()
+
       Then("I review the first goods item and choose to add another")
-      GoodsItemCYAPage.loadPage("1")
-      GoodsItemCYAPage.clickContinue()
       AddAnotherGoodsItemPage.loadPage("1")
       answerAddAnother(AddAnotherGoodsItemPage, "Yes")
 
@@ -347,20 +350,14 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", secondNetMass)
       TellUsWhatChangedPage.submitPageByType()
 
-      Then("I review the second goods item and continue to packaging")
-      GoodsItemCYAPage.loadPage("2")
-      GoodsItemCYAPage.clickContinue()
+      Then("I add packaging for the second goods item")
+      addPackaging("1", "BX", "1", "MARKS123")
+      PackagingSummaryListPage.select("No")
+      PackagingSummaryListPage.clickContinueButton()
+
+      Then("I review the second goods item and choose not to add another")
       AddAnotherGoodsItemPage.loadPage("2")
       answerAddAnother(AddAnotherGoodsItemPage, "No")
-
-      Then("I add the first packaging detail")
-      addPackaging("1", "BX", "1", "MARKS123")
-
-      And("I click 'No' to not add another packaging detail")
-      PackagingSummaryListPage.select("No")
-
-      And("I click the Continue button")
-      PackagingSummaryListPage.clickContinueButton()
 
       Then("I am on the Check Your Answers page")
       CheckYourAnswersPage.loadPage()

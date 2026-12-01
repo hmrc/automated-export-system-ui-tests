@@ -236,15 +236,6 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
       TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", newNetMass)
       TellUsWhatChangedPage.submitPageByType()
 
-      Then("I am on the Goods Item Check Your Answers page")
-      GoodsItemCYAPage.loadPage("1")
-      GoodsItemCYAPage.clickContinue()
-
-      Then("I see one goods item on the list and continue to packaging")
-      AddAnotherGoodsItemPage.loadPage("1")
-      AddAnotherGoodsItemPage.select("No")
-      AddAnotherGoodsItemPage.clickContinueButton()
-
       Then("I am on the page titled 'Packing details'")
       PackingDetailsPage.loadPage()
 
@@ -296,6 +287,11 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
 
       And("I click the Continue button")
       PackagingSummaryListPage.submitPageByType()
+
+      Then("I see one goods item on the list")
+      AddAnotherGoodsItemPage.loadPage("1")
+      AddAnotherGoodsItemPage.select("No")
+      AddAnotherGoodsItemPage.clickContinueButton()
 
       Then("I am on the Check Your Answers page")
       CheckYourAnswersPage.loadPage()
