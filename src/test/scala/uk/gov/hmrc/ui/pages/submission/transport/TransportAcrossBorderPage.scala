@@ -24,22 +24,22 @@ object TransportAcrossBorderPage extends StringPage {
     "Transport across the border"
 
   def selectTransportType(answer: String): this.type = {
-    val transportType = answer match {
-      case "IMO"            => "10"
-      case "SeaGoingVessel" => "11"
-      case "Train"          => "21"
-      case "RoadVehicle"    => "30"
-      case "Flight"         => "40"
-      case "Aircraft"       => "41"
-      case "ENI"            => "80"
-      case "InlandWaterway" => "81"
+    val description = answer match {
+      case "IMO"            => "IMO Ship Identification Number"
+      case "SeaGoingVessel" => "Name of the sea-going vessel"
+      case "Train"          => "Train Number"
+      case "RoadVehicle"    => "Registration Number of the Road Vehicle"
+      case "Flight"         => "IATA flight number"
+      case "Aircraft"       => "Registration Number of the Aircraft"
+      case "ENI"            => "European Vessel Identification Number (ENI Code)"
+      case "InlandWaterway" => "Name of the inland waterways vessel"
       case other            =>
         throw new IllegalArgumentException(
           s"Unknown transport type option: $other"
         )
     }
 
-    selectByValue("transportType", transportType)
+    selectById("transportType", description)
     this
   }
 }
