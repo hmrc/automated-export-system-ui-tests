@@ -20,6 +20,26 @@ import uk.gov.hmrc.ui.pages.common.StringPage
 
 object TransportAcrossBorderPage extends StringPage {
 
-  override def title(args: String*): String = "Transport across the border"
+  override def title(args: String*): String =
+    "Transport across the border"
 
+  def selectTransportType(answer: String): this.type = {
+    val description = answer match {
+      case "IMO"            => "IMO Ship Identification Number"
+      case "SeaGoingVessel" => "Name of the sea-going vessel"
+      case "Train"          => "Train Number"
+      case "RoadVehicle"    => "Registration Number of the Road Vehicle"
+      case "Flight"         => "IATA flight number"
+      case "Aircraft"       => "Registration Number of the Aircraft"
+      case "ENI"            => "European Vessel Identification Number (ENI Code)"
+      case "InlandWaterway" => "Name of the inland waterways vessel"
+      case other            =>
+        throw new IllegalArgumentException(
+          s"Unknown transport type option: $other"
+        )
+    }
+
+    selectById("transportType", description)
+    this
+  }
 }

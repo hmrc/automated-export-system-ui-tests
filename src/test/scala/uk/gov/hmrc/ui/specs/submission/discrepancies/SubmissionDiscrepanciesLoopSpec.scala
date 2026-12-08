@@ -44,7 +44,6 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       val sealIdentifier2              = "SEAL456"
       val goodsReference               = "123"
       val goodsReference2              = "456"
-      val transportType                = "10"
       val transportIdNumber            = "IDNUMBER123"
       val countryOfRegistration        = "GB"
       val documentType                 = "1"
@@ -264,7 +263,7 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       TransportAcrossBorderPage.loadPage()
 
       When("I enter valid transport details")
-      TransportAcrossBorderPage.fillInputById("transportType", transportType)
+      TransportAcrossBorderPage.selectTransportType("IMO")
       TransportAcrossBorderPage.fillInputById("transportIdNumber", transportIdNumber)
       TransportAcrossBorderPage.fillInputById("countryOfRegistration", countryOfRegistration)
 

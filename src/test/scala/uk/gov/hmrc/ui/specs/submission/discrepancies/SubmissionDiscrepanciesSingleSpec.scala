@@ -42,7 +42,6 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
       val numberOfSeals                = "1"
       val sealIdentifier               = "SEAL123"
       val goodsReference               = "123"
-      val transportType                = "10"
       val transportIdNumber            = "IDNUMBER123"
       val countryOfRegistration        = "GB"
       val goodsItemNumber              = "4"
@@ -213,7 +212,7 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
       TransportAcrossBorderPage.loadPage()
 
       When("I enter valid transport details")
-      TransportAcrossBorderPage.fillInputById("transportType", transportType)
+      TransportAcrossBorderPage.selectTransportType("IMO")
       TransportAcrossBorderPage.fillInputById("transportIdNumber", transportIdNumber)
       TransportAcrossBorderPage.fillInputById("countryOfRegistration", countryOfRegistration)
 
