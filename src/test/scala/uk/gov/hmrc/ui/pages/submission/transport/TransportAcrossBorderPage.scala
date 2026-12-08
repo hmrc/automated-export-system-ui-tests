@@ -16,10 +16,31 @@
 
 package uk.gov.hmrc.ui.pages.submission.transport
 
+import org.openqa.selenium.support.ui.Select
 import uk.gov.hmrc.ui.pages.common.StringPage
 
 object TransportAcrossBorderPage extends StringPage {
 
-  override def title(args: String*): String = "Transport across the border"
+  override def title(args: String*): String =
+    "Transport across the border"
 
+  def selectTransportType(answer: String): this.type = {
+    val transportType = answer match {
+      case "IMO"            => "10"
+      case "SeaGoingVessel" => "11"
+      case "Train"          => "21"
+      case "RoadVehicle"    => "30"
+      case "Flight"         => "40"
+      case "Aircraft"       => "41"
+      case "ENI"            => "80"
+      case "InlandWaterway" => "81"
+      case other            =>
+        throw new IllegalArgumentException(
+          s"Unknown transport type option: $other"
+        )
+    }
+
+    new Select(findById("transportType")).selectByValue(transportType)
+    this
+  }
 }

@@ -135,7 +135,7 @@ trait DiscrepancyJourney { self: BaseSpec =>
   protected def enterTransportAndGoodsDetails(): Unit = {
     When("I enter valid transport details")
     TransportAcrossBorderPage.loadPage()
-    TransportAcrossBorderPage.fillInputById("transportType", "10")
+    TransportAcrossBorderPage.selectTransportType("IMO")
     TransportAcrossBorderPage.fillInputById("transportIdNumber", "IDNUMBER123")
     TransportAcrossBorderPage.fillInputById("countryOfRegistration", "GB")
     TransportAcrossBorderPage.submitPageByType()

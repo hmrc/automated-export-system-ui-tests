@@ -264,7 +264,7 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       TransportAcrossBorderPage.loadPage()
 
       When("I enter valid transport details")
-      TransportAcrossBorderPage.fillInputById("transportType", transportType)
+      TransportAcrossBorderPage.selectTransportType("IMO")
       TransportAcrossBorderPage.fillInputById("transportIdNumber", transportIdNumber)
       TransportAcrossBorderPage.fillInputById("countryOfRegistration", countryOfRegistration)
 
