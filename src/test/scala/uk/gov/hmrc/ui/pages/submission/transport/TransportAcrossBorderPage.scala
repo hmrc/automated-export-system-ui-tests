@@ -16,7 +16,6 @@
 
 package uk.gov.hmrc.ui.pages.submission.transport
 
-import org.openqa.selenium.support.ui.Select
 import uk.gov.hmrc.ui.pages.common.StringPage
 
 object TransportAcrossBorderPage extends StringPage {
@@ -40,7 +39,7 @@ object TransportAcrossBorderPage extends StringPage {
         )
     }
 
-    new Select(findById("transportType")).selectByValue(transportType)
+    selectByValue("transportType", transportType)
     this
   }
 }

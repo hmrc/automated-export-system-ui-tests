@@ -44,6 +44,11 @@ trait BasePage extends DriverHelper {
     select.selectByVisibleText(text)
   }
 
+  def selectByValue(id: String, value: String): Unit = {
+    val select = new Select(findById(id))
+    select.selectByValue(value)
+  }
+
   def fillInputById(id: String, text: String): Unit = {
     val input = findById(id)
     clearInput(input)
