@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.pages.submission
 import uk.gov.hmrc.ui.pages.common.Page
 
 object SubmissionConfirmationPage extends Page {
-  override def title(args: String*): String = "IE507(a) pre-notification received"
+  override def title(args: String*): String = "IE507(a) notification received"
 
-  def clickViewYourSubmissions(): Unit = clickByPartialLinkText("View your submissions")
+  def clickViewYourSubmissions(): Unit = clickByPartialLinkText("Check your submission status and reference numbers")
 }
