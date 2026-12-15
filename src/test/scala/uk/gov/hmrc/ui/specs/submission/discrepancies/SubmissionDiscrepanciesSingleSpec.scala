@@ -81,17 +81,23 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
       And("I click the Continue button")
       DUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'Is this part of a consolidation?'")
-      IsThisConsolidationPage.loadPage()
+      Then("I am on the page titled 'Do the goods have a Master Unique Consignment Reference (MUCR)?'")
+      DoGoodsHaveMUCRPage.loadPage()
 
-      When("I click 'Yes - enter the MUCR'")
-      IsThisConsolidationPage.select("Yes")
-
-      And("I enter the MUCR")
-      IsThisConsolidationPage.fillInputById("mucr", mucr)
+      When("I click 'Yes'")
+      DoGoodsHaveMUCRPage.select("Yes")
 
       And("I click the Continue button")
-      IsThisConsolidationPage.submitPageByType()
+      DoGoodsHaveMUCRPage.submitPageByType()
+
+      Then("I am on the page titled 'What is the Master Unique Consignment Reference (MUCR)?'")
+      EnterMUCRPage.loadPage()
+
+      And("I enter the MUCR")
+      EnterMUCRPage.fillInput(mucr)
+
+      And("I click the Continue button")
+      EnterMUCRPage.submitPageByType()
 
       Then("I am on the page titled 'What type of location are the goods at?'")
       TypeofLocationPage.loadPage()

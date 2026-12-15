@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.ui.pages.submission
 
-import uk.gov.hmrc.ui.pages.common.YesNoPage
+import uk.gov.hmrc.ui.pages.common.StringPage
 
-object IsThisConsolidationPage extends YesNoPage {
+object EnterMUCRPage extends StringPage {
 
-  override def title(args: String*): String = "Is this part of a consolidation?"
+  override def title(args: String*): String = "What is the Master Unique Consignment Reference (MUCR)?"
 
 }

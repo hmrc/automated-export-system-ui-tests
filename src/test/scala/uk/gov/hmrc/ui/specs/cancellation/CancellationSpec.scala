@@ -68,14 +68,14 @@ class CancellationSpec extends BaseSpec {
       And("I click the Continue button")
       DUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'Is this part of a consolidation?'")
-      IsThisConsolidationPage.loadPage()
+      Then("I am on the page titled 'Do the goods have a Master Unique Consignment Reference (MUCR)?'")
+      DoGoodsHaveMUCRPage.loadPage()
 
-      When("I click 'No - this is a standalone consignment")
-      IsThisConsolidationPage.select("No")
+      When("I click 'No'")
+      DoGoodsHaveMUCRPage.select("No")
 
       And("I click the Continue button")
-      IsThisConsolidationPage.submitPageByType()
+      DoGoodsHaveMUCRPage.submitPageByType()
 
       Then("I am on the page titled 'What type of location are the goods at?'")
       TypeofLocationPage.loadPage()
