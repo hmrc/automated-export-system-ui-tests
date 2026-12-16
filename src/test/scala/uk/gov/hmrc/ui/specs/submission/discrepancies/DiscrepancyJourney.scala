@@ -52,11 +52,15 @@ trait DiscrepancyJourney { self: BaseSpec =>
     DUCRPage.fillInput(ducr)
     DUCRPage.submitPageByType()
 
-    When("I say it is part of a consolidation and enter the MUCR")
-    IsThisConsolidationPage.loadPage()
-    IsThisConsolidationPage.select("Yes")
-    IsThisConsolidationPage.fillInputById("mucr", mucr)
-    IsThisConsolidationPage.submitPageByType()
+    When("I select Yes to having a MUCR")
+    DoGoodsHaveMUCRPage.loadPage()
+    DoGoodsHaveMUCRPage.select("Yes")
+    DoGoodsHaveMUCRPage.submitPageByType()
+
+    And("I enter and submit a valid MUCR")
+    EnterMUCRPage.loadPage()
+    EnterMUCRPage.fillInput(mucr)
+    EnterMUCRPage.submitPageByType()
 
     And("I enter the location details")
     TypeofLocationPage.loadPage()
