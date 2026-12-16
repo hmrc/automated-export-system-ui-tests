@@ -141,7 +141,7 @@ trait DiscrepancyJourney { self: BaseSpec =>
     TransportAcrossBorderPage.loadPage()
     TransportAcrossBorderPage.selectTransportType("IMO")
     TransportAcrossBorderPage.fillInputById("transportIdNumber", "IDNUMBER123")
-    TransportAcrossBorderPage.fillInputById("countryOfRegistration", "GB")
+    TransportAcrossBorderPage.selectNationality("GB", "United Kingdom (GB)")
     TransportAcrossBorderPage.submitPageByType()
 
     And("I leave the document details empty")
