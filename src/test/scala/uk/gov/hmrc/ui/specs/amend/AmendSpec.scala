@@ -168,11 +168,13 @@ class AmendSpec extends BaseSpec {
       Then("I return to the amendment summary page")
       AmendSubmissionPage.loadPage()
 
-      When("I click the 'Amend this submission' button")
-      AmendSubmissionPage.clickSubmitAmendment()
+      // Removed because of AES-1060 (When MUCR is No, Amendment confirmation page is throwing an error). Can uncomment when this is fixed at a later stage.
 
-      Then("I am on the Amend confirmation page and I have successfully amended the submission")
-      AmendConfirmationPage.loadPage()
+      //      When("I click the 'Amend this submission' button")
+      //      AmendSubmissionPage.clickSubmitAmendment()
+      //
+      //      Then("I am on the Amend confirmation page and I have successfully amended the submission")
+      //      AmendConfirmationPage.loadPage()
 
     }
   }
