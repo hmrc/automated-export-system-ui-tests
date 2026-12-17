@@ -26,13 +26,9 @@ import uk.gov.hmrc.ui.steps.SubmissionSteps.*
 
 trait DiscrepancyJourney { self: BaseSpec =>
 
-  protected val ducr                         = "5GB000000000000-12345"
-  protected val mucr                         = "GB/000000000000-12345"
-  protected val locationQualifier            = "Authorisation number"
-  protected val unlocode                     = "UN123"
-  protected val locationAdditionalIdentifier = "AD01"
-  protected val authorisationReferenceNumber = "AUTH12345"
-  protected val officeOfExit                 = "Larne (XI005220)"
+  protected val ducr          = "5GB000000000000-12345"
+  protected val mucr          = "GB/000000000000-12345"
+  protected val goodsLocation = "Larne GVMS Port (GBAULARBELGVM)"
 
   protected def startJourneyUpToContainerDetails(mrn: String): Unit = {
     Given("I login with ID GB12345679")
@@ -63,20 +59,9 @@ trait DiscrepancyJourney { self: BaseSpec =>
     EnterMUCRPage.submitPageByType()
 
     And("I enter the location details")
-    TypeofLocationPage.loadPage()
-    TypeofLocationPage.select("Approved place")
-    TypeofLocationPage.submitPageByType()
-    IdentifyLocationPage.loadPage()
-    selectLocationType(locationQualifier)
-    IdentifyLocationPage.fillInputById("unlocode", unlocode)
-    IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-    IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-    IdentifyLocationPage.submitPageByType()
-
-    And("I select the office of exit and say it is a split exit")
-    ExitOfGoodsPage.loadPage()
-    selectCustomsOffice(officeOfExit)
-    ExitOfGoodsPage.submitPageByType()
+    GoodsLocationPage.loadPage()
+    selectGoodsLocation(goodsLocation)
+    GoodsLocationPage.submitPageByType()
     IsThisSplitExitPage.loadPage()
     IsThisSplitExitPage.select("Yes")
     IsThisSplitExitPage.submitPageByType()

@@ -30,30 +30,26 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
 
     Scenario("E2E Journey: Submit a IE507(a) Declaration and declare a split discrepancy") {
 
-      val mrn                          = TestDataGenerators.generateMrn()
-      val ducr                         = "5GB000000000000-12345"
-      val mucr                         = "GB/000000000000-12345"
-      val locationQualifier            = "Authorisation number"
-      val unlocode                     = "UN123"
-      val locationAdditionalIdentifier = "AD01"
-      val authorisationReferenceNumber = "AUTH12345"
-      val officeOfExit                 = "Larne (XI005220)"
-      val containerId                  = "CONT1234567890123"
-      val numberOfSeals                = "2"
-      val sealIdentifier               = "SEAL123"
-      val sealIdentifier2              = "SEAL456"
-      val goodsReference               = "123"
-      val goodsReference2              = "456"
-      val transportIdNumber            = "IDNUMBER123"
-      val countryOfRegistration        = "GB"
-      val documentType                 = "1"
-      val documentType2                = "2"
-      val documentReferenceNumber      = "1234"
-      val documentReferenceNumber2     = "4321"
-      val secondGoodsItemNumber        = "5"
-      val secondGoodsItemDucr          = "5GB00000000000067890"
-      val secondGrossMass              = "45"
-      val secondNetMass                = "40"
+      val mrn                      = TestDataGenerators.generateMrn()
+      val ducr                     = "5GB000000000000-12345"
+      val mucr                     = "GB/000000000000-12345"
+      val goodsLocation            = "Larne GVMS Port (GBAULARBELGVM)"
+      val containerId              = "CONT1234567890123"
+      val numberOfSeals            = "2"
+      val sealIdentifier           = "SEAL123"
+      val sealIdentifier2          = "SEAL456"
+      val goodsReference           = "123"
+      val goodsReference2          = "456"
+      val transportIdNumber        = "IDNUMBER123"
+      val countryOfRegistration    = "GB"
+      val documentType             = "1"
+      val documentType2            = "2"
+      val documentReferenceNumber  = "1234"
+      val documentReferenceNumber2 = "4321"
+      val secondGoodsItemNumber    = "5"
+      val secondGoodsItemDucr      = "5GB00000000000067890"
+      val secondGrossMass          = "45"
+      val secondNetMass            = "40"
 
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
@@ -100,35 +96,14 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       And("I click the Continue button")
       EnterMUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'What type of location are the goods at?'")
-      TypeofLocationPage.loadPage()
+      Then("I am on the page titled 'Where will the goods exit Northern Ireland?'")
+      GoodsLocationPage.loadPage()
 
-      When("I click 'Approved place' option")
-      TypeofLocationPage.select("Approved place")
+      When(s"I select $goodsLocation")
+      selectGoodsLocation(goodsLocation)
 
-      And("I click the Continue button")
-      TypeofLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Identify the location'")
-      IdentifyLocationPage.loadPage()
-
-      When("I enter valid location details")
-      selectLocationType(locationQualifier)
-      IdentifyLocationPage.fillInputById("unlocode", unlocode)
-      IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-      IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-
-      And("I click the Continue button")
-      IdentifyLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Where do you expect the goods to exit the UK?'")
-      ExitOfGoodsPage.loadPage()
-
-      When(s"I select $officeOfExit from the dropdown list")
-      selectCustomsOffice(officeOfExit)
-
-      And("I click the Continue button")
-      ExitOfGoodsPage.submitPageByType()
+      And("I click the Save and continue button")
+      GoodsLocationPage.submitPageByType()
 
       Then("I am on the page titled 'Is this a split exit?'")
       IsThisSplitExitPage.loadPage()

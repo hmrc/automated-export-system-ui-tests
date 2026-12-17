@@ -33,7 +33,7 @@ object ViewSubmissionsPage extends Page {
   // Status is updated asynchronously (e.g. 'Awaiting decision' -> 'Accepted') and the
   // dashboard does not auto-refresh. Find the row for this MRN and refresh until it
   // shows the expected status, so other submissions on the page cannot cause a false pass.
-  def assertSubmissionDetails(mrn: String, officeOfExit: String, status: String): Unit = {
+  def assertSubmissionDetails(mrn: String, status: String): Unit = {
     val rowLocator  = By.xpath(s"//tr[.//*[contains(normalize-space(.), '$mrn')]]")
     var lastRowText = "<row not found>"
 
@@ -56,7 +56,6 @@ object ViewSubmissionsPage extends Page {
         )
 
     assert(lastRowText.contains(mrn), s"MRN '$mrn' not in row: '$lastRowText'")
-    assert(lastRowText.contains(officeOfExit), s"Office of exit '$officeOfExit' not in row: '$lastRowText'")
     assert(lastRowText.contains(status), s"Status '$status' not in row: '$lastRowText'")
   }
 
