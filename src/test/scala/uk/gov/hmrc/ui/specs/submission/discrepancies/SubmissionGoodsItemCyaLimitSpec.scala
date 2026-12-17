@@ -39,7 +39,9 @@ class SubmissionGoodsItemCyaLimitSpec extends BaseSpec with DiscrepancyJourney {
       val content = CheckYourAnswersPage.findById("main-content").getText
       assert(content.contains("11 goods item numbers"))
       assert(!content.contains("Goods item 1"))
-      CheckYourAnswersPage.clickByXPath("//div[contains(@class,'govuk-summary-list__row')][.//*[contains(normalize-space(.), '11 goods item numbers')]]//a")
+      CheckYourAnswersPage.clickByXPath(
+        "//div[contains(@class,'govuk-summary-list__row')][.//*[contains(normalize-space(.), '11 goods item numbers')]]//a"
+      )
       AddAnotherGoodsItemPage.checkForContent("You have added 11 goods items")
       assert(Driver.instance.getCurrentUrl.contains("/change-add-another-goods-item"))
     }
