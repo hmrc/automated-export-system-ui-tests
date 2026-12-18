@@ -30,26 +30,16 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
 
     Scenario("E2E Journey: Submit a IE507(a) Declaration and declare a split discrepancy") {
 
-      val mrn                      = TestDataGenerators.generateMrn()
-      val ducr                     = "5GB000000000000-12345"
-      val mucr                     = "GB/000000000000-12345"
-      val goodsLocation            = "Larne GVMS Port (GBAULARBELGVM)"
-      val containerId              = "CONT1234567890123"
-      val numberOfSeals            = "2"
-      val sealIdentifier           = "SEAL123"
-      val sealIdentifier2          = "SEAL456"
-      val goodsReference           = "123"
-      val goodsReference2          = "456"
-      val transportIdNumber        = "IDNUMBER123"
-      val countryOfRegistration    = "GB"
-      val documentType             = "1"
-      val documentType2            = "2"
-      val documentReferenceNumber  = "1234"
-      val documentReferenceNumber2 = "4321"
-      val secondGoodsItemNumber    = "5"
-      val secondGoodsItemDucr      = "5GB00000000000067890"
-      val secondGrossMass          = "45"
-      val secondNetMass            = "40"
+      val mrn                   = TestDataGenerators.generateMrn()
+      val ducr                  = "5GB000000000000-12345"
+      val mucr                  = "GB/000000000000-12345"
+      val goodsLocation         = "Larne GVMS Port (GBAULARBELGVM)"
+      val transportIdNumber     = "IDNUMBER123"
+      val countryOfRegistration = "GB"
+      val secondGoodsItemNumber = "5"
+      val secondGoodsItemDucr   = "5GB00000000000067890"
+      val secondGrossMass       = "45"
+      val secondNetMass         = "40"
 
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
@@ -123,123 +113,6 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       And("I click the Continue button")
       ModeOfTransportBorderPage.submitPageByType()
 
-      Then("I am on the page titled 'Container details'")
-      ContainerDetailsPage.loadPage()
-
-      When("I enter container identification number & number of seals")
-      ContainerDetailsPage.fillInputById("containerId", containerId)
-      ContainerDetailsPage.fillInputById("numberOfSeals", numberOfSeals)
-
-      And("I click the Continue button")
-      ContainerDetailsPage.submitPageByType()
-
-      Then("I am on the page titled 'What is the seal identifier?'")
-      SealIdentifierPage.loadPage()
-
-      When("I enter a valid seal identifier for the 1st seal")
-      SealIdentifierPage.fillInput(sealIdentifier)
-
-      And("I click the Continue button")
-      SealIdentifierPage.submitPageByType()
-
-      // Note: the Seal CYA page shows "Seal 1", "Seal 2" rather than full seal identifier details (confirmed
-      // behaviour in ticket 921), so only the URL and title are asserted here.
-      Then("I am on the Seals Check Your Answers page for the 1st seal")
-      SealsCYAPage.loadPage("1")
-
-      When("I click the Continue button on the Seals Check Your Answers page")
-      SealsCYAPage.clickContinue()
-
-      Then("I am on the 'You have added 1 seal' page")
-      AddAnotherSealPage.loadPage("1")
-
-      When("I click 'Yes' to add another seal")
-      AddAnotherSealPage.select("Yes")
-
-      And("I click the Continue button")
-      AddAnotherSealPage.clickContinueButton()
-
-      Then("I am on the page titled 'What is the seal identifier?' for the 2nd seal")
-      SealIdentifierPage.loadPage("2")
-
-      When("I enter a valid seal identifier for the 2nd seal")
-      SealIdentifierPage.fillInput(sealIdentifier2)
-
-      And("I click the Continue button")
-      SealIdentifierPage.submitPageByType()
-
-      Then("I am on the Seals Check Your Answers page for the 2nd seal")
-      SealsCYAPage.loadPage("2")
-
-      When("I click the Continue button on the Seals Check Your Answers page")
-      SealsCYAPage.clickContinue()
-
-      Then("I am on the 'You have added 2 seals' page")
-      AddAnotherSealPage.loadPage("2")
-
-      When("I click 'No' to not add another seal")
-      AddAnotherSealPage.select("No")
-
-      And("I click the Continue button")
-      AddAnotherSealPage.clickContinueButton()
-
-      Then("I am on the page titled 'What is the Declaration Goods Reference?'")
-      DeclarationGoodsRefPage.loadPage()
-
-      When("I enter a valid reference for the 1st reference")
-      DeclarationGoodsRefPage.fillInput(goodsReference)
-
-      And("I click the Continue button")
-      DeclarationGoodsRefPage.submitPageByType()
-
-      Then("I am on the Declaration Goods Reference Check Your Answers page for the 1st reference")
-      GoodsReferenceCYAPage.loadPage("1")
-
-      When("I click the Continue button on the Declaration Goods Reference Check Your Answers page")
-      GoodsReferenceCYAPage.clickContinue()
-
-      Then("I am on the 'You have added 1 Declaration Goods Reference' page")
-      AddAnotherGoodsReferencePage.loadPage("1")
-
-      When("I click 'Yes' to add another Declaration Goods Reference")
-      AddAnotherGoodsReferencePage.select("Yes")
-
-      And("I click the Continue button")
-      AddAnotherGoodsReferencePage.clickContinueButton()
-
-      Then("I am on the page titled 'What is the Declaration Goods Reference?' for the 2nd reference")
-      DeclarationGoodsRefPage.loadPage("2")
-
-      When("I enter a valid reference for the 2nd reference")
-      DeclarationGoodsRefPage.fillInput(goodsReference2)
-
-      And("I click the Continue button")
-      DeclarationGoodsRefPage.submitPageByType()
-
-      Then("I am on the Declaration Goods Reference Check Your Answers page for the 2nd reference")
-      GoodsReferenceCYAPage.loadPage("2")
-
-      When("I click the Continue button on the Declaration Goods Reference Check Your Answers page")
-      GoodsReferenceCYAPage.clickContinue()
-
-      Then("I am on the 'You have added 2 Declaration Goods References' page")
-      AddAnotherGoodsReferencePage.loadPage("2")
-
-      When("I click 'No' to not add another Declaration Goods Reference")
-      AddAnotherGoodsReferencePage.select("No")
-
-      And("I click the Continue button")
-      AddAnotherGoodsReferencePage.clickContinueButton()
-
-      Then("I am on the 'You have added 1 transport equipment' page")
-      AddAnotherTransportEquipmentPage.loadPage("1")
-
-      When("I click 'No' to not add another transport equipment")
-      AddAnotherTransportEquipmentPage.select("No")
-
-      And("I click the Continue button")
-      AddAnotherTransportEquipmentPage.clickContinueButton()
-
       Then("I am on the page titled 'Transport across the border'")
       TransportAcrossBorderPage.loadPage()
 
@@ -251,65 +124,17 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       And("I click the Continue button")
       TransportAcrossBorderPage.submitPageByType()
 
-      Then("I am on the page titled 'Document details'")
-      DocumentDetailsPage.loadPage()
-
-      When("I enter valid document details")
-      DocumentDetailsPage.fillInputById("documentType", documentType)
-      DocumentDetailsPage.fillInputById("referenceNumber", documentReferenceNumber)
-
-      And("I click the Continue button")
-      DocumentDetailsPage.submitPageByType()
-
-      Then("I am on the Transport Document Check Your Answers page")
-      TransportDocCYAPage.loadPage("1")
-
-      When("I click the Continue button on the Transport Document Check Your Answers page")
-      TransportDocCYAPage.clickContinue()
-
-      Then(" I am on the 'You have added 1 transport document' page ")
-      AddAnotherTransportDocPage.loadPage("1")
-
-      When("I click 'Yes' to add another Transport Document")
-      AddAnotherTransportDocPage.select("Yes")
-
-      And("I click the Continue button")
-      AddAnotherTransportDocPage.clickContinueButton()
-
-      Then("I am on the page titled 'Document details' for the 2nd document")
-      DocumentDetailsPage.loadPage("2")
-
-      When("I enter a valid document details for the 2nd document")
-      DocumentDetailsPage.fillInputById("documentType", documentType2)
-      DocumentDetailsPage.fillInputById("referenceNumber", documentReferenceNumber2)
-
-      And("I click the Continue button")
-      DocumentDetailsPage.submitPageByType()
-
-      Then("I am on the Transport Document Check Your Answers page for the 2nd document")
-      TransportDocCYAPage.loadPage("2")
-
-      When("I click the Continue button on the Transport Document Check Your Answers page for 2nd document")
-      TransportDocCYAPage.clickContinue()
-
-      Then("I am on the 'You have added 2 transport documents' page")
-      AddAnotherTransportDocPage.loadPage("2")
-
-      When("I click 'No' to not add another Transport Document")
-      AddAnotherTransportDocPage.select("No")
-
-      And("I click the Continue button")
-      AddAnotherTransportDocPage.clickContinueButton()
-
-      Then("I am on the Tell us what’s changed page for the first goods item")
+      Then("I am on the Goods item number page for the first goods item")
       TellUsWhatChangedPage.loadPage()
 
       When("I enter and submit the first goods item")
-      TellUsWhatChangedPage.fillInputById("goodsItem_declarationGoodsItemNumber", "4")
-      TellUsWhatChangedPage.fillInputById("goodsItem_declarationUniqueConsignmentReference", ducr)
-      TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", "30")
-      TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", "28")
+      TellUsWhatChangedPage.fillInputById("declarationGoodsItemNumber", "4")
+      TellUsWhatChangedPage.fillInputById("declarationUniqueConsignmentReference", ducr)
       TellUsWhatChangedPage.submitPageByType()
+      GoodsItemWeightPage.loadPage()
+      GoodsItemWeightPage.fillInputById("grossMass", "30")
+      GoodsItemWeightPage.fillInputById("netMass", "28")
+      GoodsItemWeightPage.submitPageByType()
 
       Then("I review the first goods item")
       GoodsItemCYAPage.loadPage("1")
@@ -318,15 +143,17 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       AddAnotherGoodsItemPage.loadPage("1")
       answerAddAnother(AddAnotherGoodsItemPage, "Yes")
 
-      Then("I am on the Tell us what’s changed page for the second goods item")
+      Then("I am on the Goods item number page for the second goods item")
       TellUsWhatChangedPage.loadPage("2")
 
       When("I enter and submit the second goods item")
-      TellUsWhatChangedPage.fillInputById("goodsItem_declarationGoodsItemNumber", secondGoodsItemNumber)
-      TellUsWhatChangedPage.fillInputById("goodsItem_declarationUniqueConsignmentReference", secondGoodsItemDucr)
-      TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", secondGrossMass)
-      TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", secondNetMass)
+      TellUsWhatChangedPage.fillInputById("declarationGoodsItemNumber", secondGoodsItemNumber)
+      TellUsWhatChangedPage.fillInputById("declarationUniqueConsignmentReference", secondGoodsItemDucr)
       TellUsWhatChangedPage.submitPageByType()
+      GoodsItemWeightPage.loadPage()
+      GoodsItemWeightPage.fillInputById("grossMass", secondGrossMass)
+      GoodsItemWeightPage.fillInputById("netMass", secondNetMass)
+      GoodsItemWeightPage.submitPageByType()
 
       Then("I review the second goods item")
       GoodsItemCYAPage.loadPage("2")
