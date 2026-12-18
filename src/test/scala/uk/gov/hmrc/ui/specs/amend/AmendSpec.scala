@@ -31,16 +31,11 @@ class AmendSpec extends BaseSpec {
 
     Scenario("E2E Journey: Successfully amend a submitted IE507(a)") {
 
-      val eori                          = TestDataGenerators.generateEori()
-      val mrn                           = TestDataGenerators.generateMrn()
-      val ducr                          = "5GB000000000000-12345"
-      val locationQualifier             = "Authorisation number"
-      val unlocode                      = "UN123"
-      val locationAdditionalIdentifier  = "AD01"
-      val locationAdditionalIdentifier2 = "AD02"
-      val authorisationReferenceNumber  = "AUTH12345"
-      val authorisationReferenceNumber2 = "AUTH54321"
-      val officeOfExit                  = "Warrenpoint (XI005160)"
+      val eori           = TestDataGenerators.generateEori()
+      val mrn            = TestDataGenerators.generateMrn()
+      val ducr           = "5GB000000000000-12345"
+      val goodsLocation  = "Belfast GVMS Port (GBAUBELBELGVM)"
+      val goodsLocation2 = "Larne GVMS Port (GBAULARBELGVM)"
 
       Given(s"I login with ID $eori")
       andILoginWithIDX(eori)
@@ -78,35 +73,14 @@ class AmendSpec extends BaseSpec {
       And("I click the Continue button")
       DoGoodsHaveMUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'What type of location are the goods at?'")
-      TypeofLocationPage.loadPage()
+      Then("I am on the page titled 'Where will the goods exit Northern Ireland?'")
+      GoodsLocationPage.loadPage()
 
-      When("I click 'Designated location' option")
-      TypeofLocationPage.select("Designated location")
+      When(s"I select $goodsLocation")
+      selectGoodsLocation(goodsLocation)
 
-      And("I click the Continue button")
-      TypeofLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Identify the location'")
-      IdentifyLocationPage.loadPage()
-
-      When("I enter valid location details")
-      selectLocationType(locationQualifier)
-      IdentifyLocationPage.fillInputById("unlocode", unlocode)
-      IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-      IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-
-      And("I click the Continue button")
-      IdentifyLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Where do you expect the goods to exit the UK?'")
-      ExitOfGoodsPage.loadPage()
-
-      When("I select Warrenpoint Office from the dropdown")
-      selectCustomsOffice(officeOfExit)
-
-      And("I click the Continue button")
-      ExitOfGoodsPage.submitPageByType()
+      And("I click the Save and continue button")
+      GoodsLocationPage.submitPageByType()
 
       Then("I am on the page titled 'Is this a split exit?'")
       IsThisSplitExitPage.loadPage()
@@ -153,17 +127,17 @@ class AmendSpec extends BaseSpec {
       Then("I am on the page titled 'Review and amend your submission'")
       AmendSubmissionPage.loadPage()
 
-      When("I click Change link to amend location details")
-      AmendSubmissionPage.clickChangeLocationId()
+      When("I click Change link to amend the goods exit location")
+      AmendSubmissionPage.clickChangeGoodsLocation()
 
-      Then("I am on the page titled 'Identify the location'")
-      IdentifyLocationPage.loadPage()
+      Then("I am on the page titled 'Where will the goods exit Northern Ireland?'")
+      GoodsLocationPage.loadPage()
 
-      When("I amend the location details")
-      IdentifyLocationPage.amendLocationDetails(locationAdditionalIdentifier2, authorisationReferenceNumber2)
+      When(s"I select $goodsLocation2")
+      selectGoodsLocation(goodsLocation2)
 
-      And("I click the Continue button")
-      IdentifyLocationPage.submitPageByType()
+      And("I click the Save and continue button")
+      GoodsLocationPage.submitPageByType()
 
       Then("I return to the amendment summary page")
       AmendSubmissionPage.loadPage()

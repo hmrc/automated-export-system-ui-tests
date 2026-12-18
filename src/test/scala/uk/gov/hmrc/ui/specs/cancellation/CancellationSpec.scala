@@ -32,14 +32,10 @@ class CancellationSpec extends BaseSpec {
     Scenario("E2E Journey: Successfully cancel a submitted IE507(a)") {
 
       // unique per run so this spec does not depend on another spec having run first (AES-870)
-      val eori                         = TestDataGenerators.generateEori()
-      val mrn                          = TestDataGenerators.generateMrn()
-      val ducr                         = "5GB000000000000-12345"
-      val locationQualifier            = "Authorisation number"
-      val unlocode                     = "UN123"
-      val locationAdditionalIdentifier = "AD01"
-      val authorisationReferenceNumber = "AUTH12345"
-      val officeOfExit                 = "Belfast (XI000142)"
+      val eori          = TestDataGenerators.generateEori()
+      val mrn           = TestDataGenerators.generateMrn()
+      val ducr          = "5GB000000000000-12345"
+      val goodsLocation = "Belfast GVMS Port (GBAUBELBELGVM)"
 
       Given(s"I login with ID $eori")
       andILoginWithIDX(eori)
@@ -77,35 +73,14 @@ class CancellationSpec extends BaseSpec {
       And("I click the Continue button")
       DoGoodsHaveMUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'What type of location are the goods at?'")
-      TypeofLocationPage.loadPage()
+      Then("I am on the page titled 'Where will the goods exit Northern Ireland?'")
+      GoodsLocationPage.loadPage()
 
-      When("I click 'Designated location' option")
-      TypeofLocationPage.select("Designated location")
+      When(s"I select $goodsLocation")
+      selectGoodsLocation(goodsLocation)
 
-      And("I click the Continue button")
-      TypeofLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Identify the location'")
-      IdentifyLocationPage.loadPage()
-
-      When("I enter valid location details")
-      selectLocationType(locationQualifier)
-      IdentifyLocationPage.fillInputById("unlocode", unlocode)
-      IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-      IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-
-      And("I click the Continue button")
-      IdentifyLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Where do you expect the goods to exit the UK?'")
-      ExitOfGoodsPage.loadPage()
-
-      When("I select Belfast Office from the dropdown")
-      selectCustomsOffice(officeOfExit)
-
-      And("I click the Continue button")
-      ExitOfGoodsPage.submitPageByType()
+      And("I click the Save and continue button")
+      GoodsLocationPage.submitPageByType()
 
       Then("I am on the page titled 'Is this a split exit?'")
       IsThisSplitExitPage.loadPage()
@@ -165,7 +140,7 @@ class CancellationSpec extends BaseSpec {
       ViewSubmissionsPage.loadPage()
 
       And("I can view that the submission now has a status of 'Cancelled'")
-      iCanSeeMySubmissionDetails(mrn, officeOfExit, "Cancelled")
+      iCanSeeMySubmissionDetails(mrn, "Cancelled")
     }
   }
 }

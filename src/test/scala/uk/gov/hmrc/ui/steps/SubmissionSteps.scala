@@ -20,30 +20,27 @@ import uk.gov.hmrc.ui.pages.dashboard.*
 import uk.gov.hmrc.ui.pages.submission.*
 object SubmissionSteps {
   // Homepage
-  def startNewSubmissionByLink(): Unit                                                    =
+  def startNewSubmissionByLink(): Unit                              =
     AutomatedExportSystemPage
       .clickByPartialLinkText("Submit a new IE507(a) pre-notification")
-  def startNewSubmissionByButton(): Unit                                                  = {
+  def startNewSubmissionByButton(): Unit                            = {
     AutomatedExportSystemPage.clickByPartialLinkText("Start now")
     WhatDoYouWantToDoPage.loadPage()
     WhatDoYouWantToDoPage.select("Submit new")
     WhatDoYouWantToDoPage.clickContinueButton()
   }
-  def viewExistingSubmissionsFromHomepage(): Unit                                         =
+  def viewExistingSubmissionsFromHomepage(): Unit                   =
     AutomatedExportSystemPage
       .clickByPartialLinkText("View, change or cancel an existing submission")
-  // Office of Exit dropdown
-  def selectCustomsOffice(office: String): Unit                                           =
-    ExitOfGoodsPage.selectById("value", office)
-  // Type of Location dropdown
-  def selectLocationType(locationType: String): Unit                                      =
-    IdentifyLocationPage.selectById("locationType", locationType)
+  // Goods exit location (autocomplete)
+  def selectGoodsLocation(location: String): Unit                   =
+    GoodsLocationPage.selectGoodsLocation(location)
   // Confirmation page
-  def viewMySubmissions(): Unit                                                           =
+  def viewMySubmissions(): Unit                                     =
     SubmissionConfirmationPage.clickViewYourSubmissions()
   // View submissions page assertions
-  def iCanSeeMySubmissionDetails(mrn: String, officeOfExit: String, status: String): Unit =
-    ViewSubmissionsPage.assertSubmissionDetails(mrn, officeOfExit, status)
-  def iSeeNoSubmissionsMessage(): Unit                                                    =
+  def iCanSeeMySubmissionDetails(mrn: String, status: String): Unit =
+    ViewSubmissionsPage.assertSubmissionDetails(mrn, status)
+  def iSeeNoSubmissionsMessage(): Unit                              =
     ViewSubmissionsPage.assertNoSubmissionsMessage()
 }

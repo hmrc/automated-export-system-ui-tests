@@ -37,15 +37,11 @@ class SubmissionMucrSpec extends BaseSpec {
 
     Scenario("E2E Journey: Submit a IE507(a) Declaration with a MUCR reference, no discrepancies") {
 
-      val mrn                          = TestDataGenerators.generateMrn()
-      val ducr                         = "5GB000000000000-12345"
-      val mucr                         = "GB/000000000000-12345"
-      val locationQualifier            = "Authorisation number"
-      val unlocode                     = "UN123"
-      val locationAdditionalIdentifier = "AD01"
-      val authorisationReferenceNumber = "AUTH12345"
-      val officeOfExit                 = "Belfast (XI000142)"
-      val status                       = "Accepted"
+      val mrn           = TestDataGenerators.generateMrn()
+      val ducr          = "5GB000000000000-12345"
+      val mucr          = "GB/000000000000-12345"
+      val goodsLocation = "Belfast GVMS Port (GBAUBELBELGVM)"
+      val status        = "Accepted"
 
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
@@ -92,35 +88,14 @@ class SubmissionMucrSpec extends BaseSpec {
       And("I click the Continue button")
       EnterMUCRPage.submitPageByType()
 
-      Then("I am on the page titled 'What type of location are the goods at?'")
-      TypeofLocationPage.loadPage()
+      Then("I am on the page titled 'Where will the goods exit Northern Ireland?'")
+      GoodsLocationPage.loadPage()
 
-      When("I click 'Designated location' option")
-      TypeofLocationPage.select("Designated location")
+      When(s"I select $goodsLocation")
+      selectGoodsLocation(goodsLocation)
 
-      And("I click the Continue button")
-      TypeofLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Identify the location'")
-      IdentifyLocationPage.loadPage()
-
-      When("I enter valid location details")
-      selectLocationType(locationQualifier)
-      IdentifyLocationPage.fillInputById("unlocode", unlocode)
-      IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-      IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-
-      And("I click the Continue button")
-      IdentifyLocationPage.submitPageByType()
-
-      Then("I am on the page titled 'Where do you expect the goods to exit the UK?'")
-      ExitOfGoodsPage.loadPage()
-
-      When("I select Belfast Office from the dropdown")
-      selectCustomsOffice(officeOfExit)
-
-      And("I click the Continue button")
-      ExitOfGoodsPage.submitPageByType()
+      And("I click the Save and continue button")
+      GoodsLocationPage.submitPageByType()
 
       Then("I am on the page titled 'Is this a split exit?'")
       IsThisSplitExitPage.loadPage()
@@ -159,7 +134,7 @@ class SubmissionMucrSpec extends BaseSpec {
       ViewSubmissionsPage.loadPage()
 
       And("I can see my submitted IE507(a) notification with the correct details")
-      iCanSeeMySubmissionDetails(mrn, officeOfExit, status)
+      iCanSeeMySubmissionDetails(mrn, status)
     }
   }
 }
