@@ -20,6 +20,9 @@ import uk.gov.hmrc.ui.pages.common.StringPage
 
 object TellUsWhatChangedPage extends StringPage {
 
-  override def title(args: String*): String = "Tell us what’s changed"
+  override def title(args: String*): String = "Goods item number"
+
+  override def urlPart(args: String*): Option[String] =
+    args.headOption.map(index => s"/discrepancy-goods/$index")
 
 }

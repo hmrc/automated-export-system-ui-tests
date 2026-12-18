@@ -129,17 +129,15 @@ trait DiscrepancyJourney { self: BaseSpec =>
     TransportAcrossBorderPage.fillInputById("countryOfRegistration", "GB")
     TransportAcrossBorderPage.submitPageByType()
 
-    And("I leave the document details empty")
-    DocumentDetailsPage.loadPage()
-    DocumentDetailsPage.submitPageByType()
-
     And("I enter valid changed details")
     TellUsWhatChangedPage.loadPage()
-    TellUsWhatChangedPage.fillInputById("goodsItem_declarationGoodsItemNumber", "4")
-    TellUsWhatChangedPage.fillInputById("goodsItem_declarationUniqueConsignmentReference", "5GB00000000000012345")
-    TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", "30")
-    TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", "28")
+    TellUsWhatChangedPage.fillInputById("declarationGoodsItemNumber", "4")
+    TellUsWhatChangedPage.fillInputById("declarationUniqueConsignmentReference", "5GB00000000000012345")
     TellUsWhatChangedPage.submitPageByType()
+    GoodsItemWeightPage.loadPage()
+    GoodsItemWeightPage.fillInputById("grossMass", "30")
+    GoodsItemWeightPage.fillInputById("netMass", "28")
+    GoodsItemWeightPage.submitPageByType()
   }
 
   protected def addPackaging(index: String, code: String, packages: String, marks: String): Unit = {
