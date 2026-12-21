@@ -91,15 +91,6 @@ class CancellationSpec extends BaseSpec {
       And("I click the Save and continue button")
       GoodsLocationPage.submitPageByType()
 
-      Then("I am on the page titled 'Is this a split exit?'")
-      IsThisSplitExitPage.loadPage()
-
-      When("I click No")
-      IsThisSplitExitPage.select("No")
-
-      And("I click the Continue button")
-      IsThisSplitExitPage.submitPageByType()
-
       Then("I am on the discrepancies page")
       AreThereAnyDiscrepanciesPage.loadPage()
 

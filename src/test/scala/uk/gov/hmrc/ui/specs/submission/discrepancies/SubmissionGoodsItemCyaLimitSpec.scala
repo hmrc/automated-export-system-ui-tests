@@ -49,30 +49,24 @@ class SubmissionGoodsItemCyaLimitSpec extends BaseSpec with DiscrepancyJourney {
 
   private def runGoodsItemJourney(count: Int): Unit = {
     startJourneyUpToContainerDetails(TestDataGenerators.generateMrn())
-    addTransportEquipment("1")
-    answerAddAnother(AddAnotherTransportEquipmentPage, "No")
 
     TransportAcrossBorderPage.loadPage()
-    TransportAcrossBorderPage.fillInputById("transportType", "IMO Ship Identification Number")
+    TransportAcrossBorderPage.selectTransportType("IMO")
     TransportAcrossBorderPage.fillInputById("transportIdNumber", "IDNUMBER123")
     TransportAcrossBorderPage.fillInputById("countryOfRegistration", "GB")
     TransportAcrossBorderPage.submitPageByType()
-
-    DocumentDetailsPage.loadPage()
-    DocumentDetailsPage.submitPageByType()
 
     for (index <- 1 to count) {
       if (index == 1) TellUsWhatChangedPage.loadPage()
       else TellUsWhatChangedPage.loadPage(index.toString)
 
-      TellUsWhatChangedPage.fillInputById("goodsItem_declarationGoodsItemNumber", index.toString)
-      TellUsWhatChangedPage.fillInputById(
-        "goodsItem_declarationUniqueConsignmentReference",
-        f"5GB000000000000-$index%05d"
-      )
-      TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", (30 + index).toString)
-      TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", (20 + index).toString)
+      TellUsWhatChangedPage.fillInputById("declarationGoodsItemNumber", index.toString)
+      TellUsWhatChangedPage.fillInputById("declarationUniqueConsignmentReference", f"5GB000000000000-$index%05d")
       TellUsWhatChangedPage.submitPageByType()
+      GoodsItemWeightPage.loadPage()
+      GoodsItemWeightPage.fillInputById("grossMass", (30 + index).toString)
+      GoodsItemWeightPage.fillInputById("netMass", (20 + index).toString)
+      GoodsItemWeightPage.submitPageByType()
 
       GoodsItemCYAPage.loadPage(index.toString)
       GoodsItemCYAPage.clickContinue()

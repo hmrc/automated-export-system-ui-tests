@@ -20,6 +20,6 @@ import uk.gov.hmrc.ui.pages.common.YesNoPage
 
 object AreThereAnyDiscrepanciesPage extends YesNoPage {
 
-  override def title(args: String*): String = "Are there any discrepancies with this consignment?"
+  override def title(args: String*): String = "Tell us about a change to the export declaration"
 
 }
