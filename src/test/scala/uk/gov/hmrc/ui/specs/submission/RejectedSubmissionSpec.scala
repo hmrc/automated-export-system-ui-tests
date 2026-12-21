@@ -53,6 +53,15 @@ class RejectedSubmissionSpec extends BaseSpec {
       And("I click the Continue button")
       MRNPage.submitPageByType()
 
+      Then("I am on the page titled 'Do the goods have a Declaration Unique Consignment Reference (DUCR)?'")
+      IsThereADUCRPage.loadPage()
+
+      When("I click 'Yes'")
+      IsThereADUCRPage.select("Yes")
+
+      And("I click the Continue button")
+      IsThereADUCRPage.submitPageByType()
+
       Then("I am on the page titled 'What is the Declaration Unique Consignment Reference (DUCR)?'")
       DUCRPage.loadPage()
 
