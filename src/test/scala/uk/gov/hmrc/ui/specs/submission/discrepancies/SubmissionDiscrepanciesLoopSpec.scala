@@ -95,6 +95,15 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       And("I click the Save and continue button")
       GoodsLocationPage.submitPageByType()
 
+      Then("I am on the discrepancies page")
+      AreThereAnyDiscrepanciesPage.loadPage()
+
+      When("I select Yes")
+      AreThereAnyDiscrepanciesPage.select("Yes")
+
+      And("I click the Continue button")
+      AreThereAnyDiscrepanciesPage.submitPageByType()
+
       Then("I am on the page titled 'Is this a split exit?'")
       IsThisSplitExitPage.loadPage()
 
