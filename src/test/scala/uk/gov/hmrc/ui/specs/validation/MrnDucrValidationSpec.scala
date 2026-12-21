@@ -29,14 +29,14 @@ import uk.gov.hmrc.ui.util.TestDataGenerators
 
 class MrnDucrValidationSpec extends BaseSpec {
 
-  // valid MRN, used to reach the DUCR page in the two DUCR scenarios below
+  // Valid MRN, used to reach the DUCR page
   val mrn = TestDataGenerators.generateMrn()
 
-  // invalid MRN: fails the year group (must be 24-29 or 30-99)
+  // Invalid MRN: fails the year group
   val invalidMrn = "23AB123456789012A1"
 
-  // invalid DUCR: "!" is not allowed by any DUCR pattern
-  val invalidDucr = "abc123!"
+  // Invalid DUCR: valid length but contains an invalid character
+  val invalidDucr = "5GB000000000000-1234!"
 
   /*
    * The title doesn't change when the error page loads, so loadPage() alone
@@ -129,6 +129,15 @@ class MrnDucrValidationSpec extends BaseSpec {
       And("I click the Continue button")
       MRNPage.submitPageByType()
 
+      Then("I am on the page titled 'Do the goods have a Declaration Unique Consignment Reference (DUCR)?'")
+      IsThereADUCRPage.loadPage()
+
+      When("I click 'Yes'")
+      IsThereADUCRPage.select("Yes")
+
+      And("I click the Continue button")
+      IsThereADUCRPage.submitPageByType()
+
       Then("I am on the page titled 'What is the Declaration Unique Consignment Reference (DUCR)?'")
       DUCRPage.loadPage()
 
@@ -141,8 +150,8 @@ class MrnDucrValidationSpec extends BaseSpec {
       Then("I remain on the page titled 'What is the Declaration Unique Consignment Reference (DUCR)?'")
       DUCRPage.loadPage()
 
-      And("I see the error 'Enter enterDucr'")
-      DUCRPage.checkForContent("Enter enterDucr")
+      And("I see the error 'Enter the DUCR'")
+      DUCRPage.checkForContent("Enter the DUCR")
     }
 
     Scenario("Submitting an invalid-format DUCR shows an error and does not progress") {
@@ -165,6 +174,15 @@ class MrnDucrValidationSpec extends BaseSpec {
       And("I click the Continue button")
       MRNPage.submitPageByType()
 
+      Then("I am on the page titled 'Do the goods have a Declaration Unique Consignment Reference (DUCR)?'")
+      IsThereADUCRPage.loadPage()
+
+      When("I click 'Yes'")
+      IsThereADUCRPage.select("Yes")
+
+      And("I click the Continue button")
+      IsThereADUCRPage.submitPageByType()
+
       Then("I am on the page titled 'What is the Declaration Unique Consignment Reference (DUCR)?'")
       DUCRPage.loadPage()
 
@@ -181,7 +199,7 @@ class MrnDucrValidationSpec extends BaseSpec {
       DUCRPage.loadPage()
 
       And("I see the invalid format error message")
-      DUCRPage.checkForContent("EnterDucr must only include letters and numbers")
+      DUCRPage.checkForContent("Enter the DUCR in the correct format")
     }
   }
 }
