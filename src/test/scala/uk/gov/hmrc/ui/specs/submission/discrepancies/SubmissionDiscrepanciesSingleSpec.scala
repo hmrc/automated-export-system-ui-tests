@@ -30,15 +30,16 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
 
     Scenario("E2E Journey: Submit a IE507(a) Declaration with a discrepancy but no transport document") {
 
-      val mrn                   = TestDataGenerators.generateMrn()
-      val ducr                  = "5GB000000000000-12345"
-      val mucr                  = "GB/000000000000-12345"
-      val goodsLocation         = "Larne GVMS Port (GBAULARBELGVM)"
-      val transportIdNumber     = "IDNUMBER123"
-      val countryOfRegistration = "GB"
-      val goodsItemNumber       = "4"
-      val newGrossMass          = "30"
-      val newNetMass            = "28"
+      val mrn                    = TestDataGenerators.generateMrn()
+      val ducr                   = "5GB000000000000-12345"
+      val mucr                   = "GB/000000000000-12345"
+      val goodsLocation          = "Larne GVMS Port (GBAULARBELGVM)"
+      val transportIdNumber      = "IDNUMBER123"
+      val countryOfRegistration  = "XI"
+      val nationalityDescription = "United Kingdom (Northern Ireland) (XI)"
+      val goodsItemNumber        = "4"
+      val newGrossMass           = "30"
+      val newNetMass             = "28"
 
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
@@ -136,7 +137,9 @@ class SubmissionDiscrepanciesSingleSpec extends BaseSpec {
       When("I enter valid transport details")
       TransportAcrossBorderPage.selectTransportType("IMO")
       TransportAcrossBorderPage.fillInputById("transportIdNumber", transportIdNumber)
-      TransportAcrossBorderPage.fillInputById("countryOfRegistration", countryOfRegistration)
+
+      And("I search and select nationality by country code")
+      TransportAcrossBorderPage.selectNationality(countryOfRegistration, nationalityDescription)
 
       And("I click the Continue button")
       TransportAcrossBorderPage.submitPageByType()

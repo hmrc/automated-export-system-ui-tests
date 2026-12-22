@@ -30,16 +30,17 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
 
     Scenario("E2E Journey: Submit a IE507(a) Declaration and declare a split discrepancy") {
 
-      val mrn                   = TestDataGenerators.generateMrn()
-      val ducr                  = "5GB000000000000-12345"
-      val mucr                  = "GB/000000000000-12345"
-      val goodsLocation         = "Larne GVMS Port (GBAULARBELGVM)"
-      val transportIdNumber     = "IDNUMBER123"
-      val countryOfRegistration = "GB"
-      val secondGoodsItemNumber = "5"
-      val secondGoodsItemDucr   = "5GB00000000000067890"
-      val secondGrossMass       = "45"
-      val secondNetMass         = "40"
+      val mrn                    = TestDataGenerators.generateMrn()
+      val ducr                   = "5GB000000000000-12345"
+      val mucr                   = "GB/000000000000-12345"
+      val goodsLocation          = "Larne GVMS Port (GBAULARBELGVM)"
+      val transportIdNumber      = "IDNUMBER123"
+      val countryOfRegistration  = "Germany"
+      val nationalityDescription = "Germany (DE)"
+      val secondGoodsItemNumber  = "5"
+      val secondGoodsItemDucr    = "5GB00000000000067890"
+      val secondGrossMass        = "45"
+      val secondNetMass          = "40"
 
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
@@ -137,7 +138,9 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       When("I enter valid transport details")
       TransportAcrossBorderPage.selectTransportType("IMO")
       TransportAcrossBorderPage.fillInputById("transportIdNumber", transportIdNumber)
-      TransportAcrossBorderPage.fillInputById("countryOfRegistration", countryOfRegistration)
+
+      And("I search and select nationality by country description")
+      TransportAcrossBorderPage.selectNationality(countryOfRegistration, nationalityDescription)
 
       And("I click the Continue button")
       TransportAcrossBorderPage.submitPageByType()

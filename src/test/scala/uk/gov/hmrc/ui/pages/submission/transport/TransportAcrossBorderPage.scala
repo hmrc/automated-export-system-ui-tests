@@ -42,4 +42,12 @@ object TransportAcrossBorderPage extends StringPage {
     selectById("transportType", description)
     this
   }
+
+  def selectNationality(search: String, description: String): this.type = {
+    fillInputById("countryOfRegistration", search)
+    clickByXPath(
+      s"//ul[@id='countryOfRegistration__listbox']/li[@role='option' and normalize-space(.)='$description']"
+    )
+    this
+  }
 }
