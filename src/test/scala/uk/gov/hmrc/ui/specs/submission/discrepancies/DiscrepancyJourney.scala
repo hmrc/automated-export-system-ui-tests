@@ -26,13 +26,9 @@ import uk.gov.hmrc.ui.steps.SubmissionSteps.*
 
 trait DiscrepancyJourney { self: BaseSpec =>
 
-  protected val ducr                         = "5GB000000000000-12345"
-  protected val mucr                         = "GB/000000000000-12345"
-  protected val locationQualifier            = "Authorisation number"
-  protected val unlocode                     = "UN123"
-  protected val locationAdditionalIdentifier = "AD01"
-  protected val authorisationReferenceNumber = "AUTH12345"
-  protected val officeOfExit                 = "Larne (XI005220)"
+  protected val ducr          = "5GB000000000000-12345"
+  protected val mucr          = "GB/000000000000-12345"
+  protected val goodsLocation = "Larne GVMS Port (GBAULARBELGVM)"
 
   protected def startJourneyUpToContainerDetails(mrn: String): Unit = {
     Given("I login with ID GB12345679")
@@ -48,6 +44,9 @@ trait DiscrepancyJourney { self: BaseSpec =>
     MRNPage.loadPage()
     MRNPage.fillInput(mrn)
     MRNPage.submitPageByType()
+    IsThereADUCRPage.loadPage()
+    IsThereADUCRPage.select("Yes")
+    IsThereADUCRPage.submitPageByType()
     DUCRPage.loadPage()
     DUCRPage.fillInput(ducr)
     DUCRPage.submitPageByType()
@@ -63,20 +62,12 @@ trait DiscrepancyJourney { self: BaseSpec =>
     EnterMUCRPage.submitPageByType()
 
     And("I enter the location details")
-    TypeofLocationPage.loadPage()
-    TypeofLocationPage.select("Approved place")
-    TypeofLocationPage.submitPageByType()
-    IdentifyLocationPage.loadPage()
-    selectLocationType(locationQualifier)
-    IdentifyLocationPage.fillInputById("unlocode", unlocode)
-    IdentifyLocationPage.fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-    IdentifyLocationPage.fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-    IdentifyLocationPage.submitPageByType()
-
-    And("I select the office of exit and say it is a split exit")
-    ExitOfGoodsPage.loadPage()
-    selectCustomsOffice(officeOfExit)
-    ExitOfGoodsPage.submitPageByType()
+    GoodsLocationPage.loadPage()
+    selectGoodsLocation(goodsLocation)
+    GoodsLocationPage.submitPageByType()
+    AreThereAnyDiscrepanciesPage.loadPage()
+    AreThereAnyDiscrepanciesPage.select("Yes")
+    AreThereAnyDiscrepanciesPage.submitPageByType()
     IsThisSplitExitPage.loadPage()
     IsThisSplitExitPage.select("Yes")
     IsThisSplitExitPage.submitPageByType()
@@ -144,17 +135,15 @@ trait DiscrepancyJourney { self: BaseSpec =>
     TransportAcrossBorderPage.selectNationality("GB", "United Kingdom (GB)")
     TransportAcrossBorderPage.submitPageByType()
 
-    And("I leave the document details empty")
-    DocumentDetailsPage.loadPage()
-    DocumentDetailsPage.submitPageByType()
-
     And("I enter valid changed details")
     TellUsWhatChangedPage.loadPage()
-    TellUsWhatChangedPage.fillInputById("goodsItem_declarationGoodsItemNumber", "4")
-    TellUsWhatChangedPage.fillInputById("goodsItem_declarationUniqueConsignmentReference", "5GB00000000000012345")
-    TellUsWhatChangedPage.fillInputById("goodsItem_newGrossMass", "30")
-    TellUsWhatChangedPage.fillInputById("goodsItem_newNetMass", "28")
+    TellUsWhatChangedPage.fillInputById("declarationGoodsItemNumber", "4")
+    TellUsWhatChangedPage.fillInputById("declarationUniqueConsignmentReference", "5GB00000000000012345")
     TellUsWhatChangedPage.submitPageByType()
+    GoodsItemWeightPage.loadPage()
+    GoodsItemWeightPage.fillInputById("grossMass", "30")
+    GoodsItemWeightPage.fillInputById("netMass", "28")
+    GoodsItemWeightPage.submitPageByType()
   }
 
   protected def addPackaging(index: String, code: String, packages: String, marks: String): Unit = {

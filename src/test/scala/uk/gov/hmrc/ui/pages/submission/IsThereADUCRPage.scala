@@ -16,10 +16,10 @@
 
 package uk.gov.hmrc.ui.pages.submission
 
-import uk.gov.hmrc.ui.pages.common.Page
+import uk.gov.hmrc.ui.pages.common.YesNoPage
 
-object ExitOfGoodsPage extends Page {
+object IsThereADUCRPage extends YesNoPage {
 
-  override def title(args: String*): String = "Where do you expect the goods to exit the UK?"
+  override def title(args: String*): String = "Do the goods have a Declaration Unique Consignment Reference (DUCR)?"
 
 }

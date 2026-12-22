@@ -22,8 +22,8 @@ object AmendSubmissionPage extends Page {
 
   override def title(args: String*): String = "Review and amend your submission"
 
-  def clickChangeLocationId(): Unit =
-    clickByXPath("//a[contains(@href, '/amend/change-location-id/')]")
+  def clickChangeGoodsLocation(): Unit =
+    clickByXPath("//a[contains(@href, '/amend/change-goods-location-code/')]")
 
   def clickSubmitAmendment(): Unit =
     submitPageByType()

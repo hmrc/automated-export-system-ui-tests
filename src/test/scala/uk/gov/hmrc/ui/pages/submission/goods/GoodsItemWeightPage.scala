@@ -14,17 +14,16 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.submission
+package uk.gov.hmrc.ui.pages.submission.goods
 
 import uk.gov.hmrc.ui.pages.common.StringPage
 
-object IdentifyLocationPage extends StringPage {
+object GoodsItemWeightPage extends StringPage {
 
-  override def title(args: String*): String = "Identify the location"
+  // Matches both the current browser title ("Goods item number") and "Goods item weight"
+  override def title(args: String*): String = "Goods item"
 
-  def amendLocationDetails(locationAdditionalIdentifier: String, authorisationReferenceNumber: String): Unit = {
-    fillInputById("locationAdditionalIdentifier", locationAdditionalIdentifier)
-    fillInputById("authorisationReferenceNumber", authorisationReferenceNumber)
-  }
+  override def urlPart(args: String*): Option[String] =
+    Some(s"/discrepancy-weight/${args.headOption.getOrElse("")}")
 
 }

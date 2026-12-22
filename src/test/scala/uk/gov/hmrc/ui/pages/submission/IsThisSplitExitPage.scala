@@ -20,6 +20,7 @@ import uk.gov.hmrc.ui.pages.common.YesNoPage
 
 object IsThisSplitExitPage extends YesNoPage {
 
-  override def title(args: String*): String = "Is this a split exit?"
+  override def title(args: String*): String =
+    "Will any part of these goods exit from anywhere other than Northern Ireland?"
 
 }

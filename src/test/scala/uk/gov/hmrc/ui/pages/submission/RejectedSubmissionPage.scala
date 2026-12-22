@@ -16,22 +16,16 @@
 
 package uk.gov.hmrc.ui.pages.submission
 
-import uk.gov.hmrc.ui.pages.common.RadioPage
+import uk.gov.hmrc.ui.pages.common.Page
 
-object TypeofLocationPage extends RadioPage {
+object RejectedSubmissionPage extends Page {
 
-  override def title(args: String*): String = "What type of location are the goods at?"
+  override def title(args: String*): String = "Your IE507(a) has been rejected"
 
-  override def select(answer: String): this.type = {
-    val value = answer match {
-      case "Designated location" => "designatedLocation"
-      case "Authorised place"    => "authorisedPlace"
-      case "Approved place"      => "approvedPlace"
-      case "Other"               => "other"
-      case other                 => throw new IllegalArgumentException(s"Unknown type of location option: $other")
-    }
-    clickRadioBtn(value)
-    this
-  }
+  def assertMrnShown(mrn: String): Unit =
+    checkForContent(s"The Customs Declaration Service rejected your IE507(a) for MRN $mrn")
+
+  def clickSubmitNewNotification(): Unit =
+    clickByPartialLinkText("Submit a new IE507(a) notification")
 
 }
