@@ -38,11 +38,11 @@ class SubmissionNoDiscrepanciesSpec extends BaseSpec {
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
 
-      And("I am on the page titled 'Submit an IE507(a) Arrival at Exit pre-notification'")
+      And("I am on the page titled 'Submit an IE507(a) before goods exit Northern Ireland'")
       AutomatedExportSystemPage.loadPage()
 
-      When("I click on the 'Submit an IE507(a) Submission'")
-      startNewSubmissionByLink()
+      When("I click on the 'Start Now' button")
+      startNewSubmissionByButton()
 
       Then("I am on the page titled 'What is the EU Movement Reference Number (MRN)?'")
       MRNPage.loadPage()
@@ -125,10 +125,10 @@ class SubmissionNoDiscrepanciesSpec extends BaseSpec {
       Given(s"I login with a fresh EORI $eori")
       andILoginWithIDX(eori)
 
-      And("I am on the page titled 'Submit an IE507(a) Arrival at Exit pre-notification'")
+      And("I am on the page titled 'Submit an IE507(a) before goods exit Northern Ireland'")
       AutomatedExportSystemPage.loadPage()
 
-      When("I click 'View, change or cancel an existing submission'")
+      When("I click 'Start now' and choose to view existing submissions")
       viewExistingSubmissionsFromHomepage()
 
       Then("I am on the page titled 'Your IE507(a) submissions'")

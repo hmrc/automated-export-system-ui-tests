@@ -20,6 +20,6 @@ import uk.gov.hmrc.ui.pages.common.Page
 
 object AutomatedExportSystemPage extends Page {
 
-  override def title(args: String*): String = "Submit an IE507(a) Arrival at Exit pre-notification"
+  override def title(args: String*): String = "Submit an IE507(a) before goods exit Northern Ireland"
 
 }
