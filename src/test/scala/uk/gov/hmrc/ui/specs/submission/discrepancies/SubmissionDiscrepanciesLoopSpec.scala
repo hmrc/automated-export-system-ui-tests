@@ -45,7 +45,7 @@ class SubmissionDiscrepanciesLoopSpec extends BaseSpec with DiscrepancyJourney {
       Given("I login with ID GB12345679")
       andILoginWithIDX("GB12345679")
 
-      And("I am on the page titled 'Submit an IE507(a) Arrival at Exit pre-notification'")
+      And("I am on the page titled 'Submit an IE507(a) before goods exit Northern Ireland'")
       AutomatedExportSystemPage.loadPage()
 
       When("I click on the 'Start Now' button")
